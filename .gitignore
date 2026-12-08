@@ -16,3 +16,6 @@ vector_store/
 
 # Testing
 .pytest_cache/
+
+# Local documents
+data/raw/*
