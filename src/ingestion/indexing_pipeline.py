@@ -21,6 +21,5 @@ def index_pdf(file_path: str):
 
 
 if __name__ == "__main__":
-    pdf_path = "data/raw/introduction_to_ai.pdf"
-
+    pdf_path = "data/raw/atlas_employee_handbook.pdf"
     index_pdf(pdf_path)

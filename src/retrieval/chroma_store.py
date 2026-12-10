@@ -5,7 +5,7 @@ from src.embeddings.embedder import generate_embedding
 
 
 CHROMA_PATH = "vector_store/chroma_db"
-COLLECTION_NAME = "ai_research_assistant"
+COLLECTION_NAME = "atlas_hr_assistant"
 
 
 def get_collection():

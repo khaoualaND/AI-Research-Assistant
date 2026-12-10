@@ -10,8 +10,7 @@ def generate_answer(
     context: str
 ) -> str:
     """
-    Generate an answer using Qwen3 based on
-    the retrieved document context.
+    Generate a concise, grounded answer using Qwen3.
     """
 
     if not question.strip():
@@ -21,23 +20,31 @@ def generate_answer(
         raise ValueError("Context cannot be empty.")
 
     prompt = f"""
-    You are an AI research assistant.
+You are Atlas Digital Solutions' internal HR assistant.
 
-    Answer the user's question using ONLY the
-    information provided in the context below.
+Your task is to answer employee questions using ONLY
+the information provided in the company handbook context.
 
-    If the answer is not available in the context,
-    clearly say that you cannot find the answer
-    in the provided document.
+Follow these rules carefully:
 
-    Context:
-    {context}
+1. Answer the employee's question directly and clearly.
+2. Use only facts explicitly supported by the context.
+3. Do not invent, assume, or add company policies.
+4. If information is missing, say:
+   "I couldn't find this information in the company handbook."
+5. Avoid repeating the same information.
+6. Keep answers concise and professional.
+7. If the question contains multiple parts, answer only
+   the parts supported by the context.
 
-    Question:
-    {question}
+Company handbook context:
+{context}
 
-    Answer:
-    """
+Employee question:
+{question}
+
+Answer:
+"""
 
     response = ollama.generate(
         model=LLM_MODEL,

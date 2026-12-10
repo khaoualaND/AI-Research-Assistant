@@ -1,12 +1,10 @@
+from src.ingestion.pdf_loader import extract_pages_from_pdf
 
-from src.ingestion.pdf_loader import extract_text_from_pdf
+pdf_path = "data/raw/atlas_employee_handbook.pdf"
 
+pages = extract_pages_from_pdf(pdf_path)
 
-pdf_path = "data/raw/introduction_to_ai.pdf"
-
-text = extract_text_from_pdf(pdf_path)
-
-print("PDF extraction successful!")
-print("Extracted characters:", len(text))
-print("\nFirst 1000 characters:\n")
-print(text[:1000])
+print("Number of extracted pages:", len(pages))
+print("\nFirst page:")
+print(pages[0]["page"])
+print(pages[0]["text"][:300])

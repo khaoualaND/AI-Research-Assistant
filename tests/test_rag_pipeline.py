@@ -2,9 +2,14 @@
 from src.generation.rag_pipeline import answer_question
 
 
-question = "What is artificial intelligence?"
+questions = [
+    "What are the company's standard office hours?",
+    "How many annual leave days do employees receive?",
+    "Does the company provide free accommodation for employees?"
+]
 
-result = answer_question(question)
+for question in questions:
+    result = answer_question(question)
 
 print("\nQuestion:", question)
 print("\nAnswer:")

@@ -2,7 +2,7 @@
 from src.retrieval.search import search_similar_chunks
 
 
-query = "What is artificial intelligence?"
+query = "How many working hours are required per week?"
 
 results = search_similar_chunks(query)
 
