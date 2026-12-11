@@ -19,3 +19,8 @@ vector_store/
 
 # Local documents
 data/raw/*
+
+data/processed/*
+
+.DS_Store
+Thumbs.db

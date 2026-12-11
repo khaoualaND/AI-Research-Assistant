@@ -47,8 +47,9 @@ Answer:
 """
 
     response = ollama.generate(
-        model=LLM_MODEL,
-        prompt=prompt
-    )
+    model=LLM_MODEL,
+    prompt=prompt,
+    keep_alive="30m"
+)
 
     return response["response"].strip()
